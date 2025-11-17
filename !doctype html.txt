@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Yaar 🎉</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#ffb86b;--muted:#9aa4b2}
+    *{box-sizing:border-box;font-family: 'Segoe UI', Roboto, Arial, sans-serif}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#071022 0%, #0c1630 60%);color:#e6eef8;display:flex;align-items:center;justify-content:center;padding:30px}
+    .stage{width:980px;max-width:96%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow:0 12px 40px rgba(2,6,23,0.7);position:relative;overflow:hidden}
+
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ffd6a5);display:flex;align-items:center;justify-content:center;font-weight:700;color:#051022;font-size:28px}
+    h1{margin:0;font-size:22px}
+    p.lead{color:var(--muted);margin:6px 0 18px}
+
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:12px}
+    .wish{font-size:18px;line-height:1.6}
+    .wish em{font-style:normal;font-weight:700;color:#ffd6a5}
+
+    .controls{display:flex;gap:12px;margin-top:16px}
+    button{background:linear-gradient(180deg,#1f3250,#11243b);color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    button.alt{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    .surprises{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+    .surprise-box{flex:1 1 220px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:10px}
+    .small{font-size:13px;color:var(--muted)}
+
+    .hidden-note{margin-top:12px;background:linear-gradient(90deg,#07203a,#10304a);padding:12px;border-radius:8px;color:#dff6ff;display:none}
+    .photo-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .photo-preview img{width:100px;height:100px;object-fit:cover;border-radius:8px;border:2px solid rgba(255,255,255,0.04)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* balloons */
+    .balloon{position:absolute;bottom:-120px;border-radius:999px;opacity:0.95}
+    .b1{left:8%;width:120px;height:150px;background:linear-gradient(180deg,#ff8fab,#ff6a88);animation:float1 8s ease-in-out infinite}
+    .b2{left:28%;width:80px;height:110px;background:linear-gradient(180deg,#8fe3ff,#5ec1ff);animation:float2 6.5s ease-in-out infinite}
+    .b3{right:12%;width:100px;height:130px;background:linear-gradient(180deg,#ffd27a,#ffb86b);animation:float3 7.5s ease-in-out infinite}
+    @keyframes float1{0%{transform:translateY(0)}50%{transform:translateY(-220px)}100%{transform:translateY(0)}}
+    @keyframes float2{0%{transform:translateY(0)}50%{transform:translateY(-260px)}100%{transform:translateY(0)}}
+    @keyframes float3{0%{transform:translateY(0)}50%{transform:translateY(-240px)}100%{transform:translateY(0)}}
+
+    canvas.confetti{position:absolute;inset:0;pointer-events:none}
+
+    @media (max-width:640px){.wish{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <canvas class="confetti" id="confettiCanvas"></canvas>
+
+    <div class="balloon b1"></div>
+    <div class="balloon b2"></div>
+    <div class="balloon b3"></div>
+
+    <header>
+      <div class="logo">YR</div>
+      <div>
+        <h1>🎉 Happy Birthday, Yaar!</h1>
+        <p class="lead">Ek chhota sa surprise page — customize kar lo, share kar do, ya seedha open karke mazaa le lo!</p>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="wish" id="wishText">
+        🎉 <strong>Happy Birthday yaar</strong> 🎉
+
+        <p><em>“Tum woh dost ho…</em><br>
+        jo khud tension mein ho tab bhi bolti ho — <em>tum fikar mat karo, main hoon na!</em> 💙🙌</p>
+
+        <p>Aur sach bataun…<br>
+        <em>Agar life ek Netflix series hoti, toh aap woh character hoti jiski wajah se main TRP se upar zinda hoon.</em> 😂📺</p>
+
+        <p>Thanks for always supporting me, smjhne ke liye, aur har jagah mere saath khadi rehne ke liye. <br>
+        aap bina life ka plot kaafi boring ho jata. 😌✨</p>
+
+        <p>Ab birthday ke din bas ek hi dua:<br>
+        Khush raho, mast raho…<br>
+        aur thoda sa patience rakhna,<br>
+        kyunki main toh wahi rehne wala hoon — full comedy + full confusion combo pack! 🤣🎁</p>
+
+        <p><strong>Happy Birthday Yaar!<br>
+        Stay amazing, stay supportive, stay YOU! 🎂💛</strong></p>
+      </div>
+
+      <div class="controls">
+        <button id="openSurprise">Open Surprise 🎁</button>
+        <button id="toggleNote" class="alt">Show Secret Note ✨</button>
+        <label style="margin-left:auto;display:flex;gap:8px;align-items:center">
+          <input id="musicToggle" type="checkbox" /> <span class="small">Play simple tune</span>
+        </label>
+      </div>
+
+      <div class="surprises">
+        <div class="surprise-box">
+          <div class="small">Surprise 1 — Secret Note</div>
+          <div id="secretNote" class="hidden-note">Yaar, tujhse zyada badiya dost nahi milega — aaj ka din tera ho! 🎈</div>
+        </div>
+
+        <div class="surprise-box">
+          <div class="small">Surprise 2 — Add Photos (optional)</div>
+          <input id="photoUpload" type="file" accept="image/*" multiple />
+          <div class="photo-preview" id="photoPreview"></div>
+        </div>
+
+        <div class="surprise-box">
+          <div class="small">Surprise 3 — Quick Wishes (copy to share)</div>
+          <select id="quickWish">
+            <option>Choose a short wish...</option>
+            <option>HBD Yaar! Keep shining ✨</option>
+            <option>Another year of epic moments! 🍰</option>
+            <option>Party hard, rest later! 🥳</option>
+          </select>
+          <button id="copyWish" class="alt">Copy</button>
+        </div>
+      </div>
+
+      <footer>
+        Tip: "Open Surprise" pe click karo — ek choti si confetti + reveal animation chalegi. Photo upload karne ke baad aap page ko save karke share kar sakte ho.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Simple confetti using canvas
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    window.addEventListener('resize', ()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight});
+
+    function random(min,max){return Math.random()*(max-min)+min}
+    function makeConfetti(){
+      const pieces = [];
+      const colors = ['#ffd6a5','#ff8fab','#8fe3ff','#c6f6d5','#ffe066'];
+      for(let i=0;i<160;i++){
+        pieces.push({x:random(0,W),y:random(-H,0),r:random(4,10),d:random(2,6),color:colors[Math.floor(Math.random()*colors.length)],tilt:random(-10,10)})
+      }
+      return pieces;
+    }
+    let confetti = [];
+    function runConfetti(){
+      confetti = makeConfetti();
+      let t = 0;
+      const id = setInterval(()=>{
+        t+=1; ctx.clearRect(0,0,W,H);
+        confetti.forEach((p)=>{
+          p.y += p.d; p.tilt += 0.5; p.x += Math.sin(p.tilt/10);
+          ctx.save(); ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.ellipse(p.x,p.y,p.r,p.r/1.6,p.tilt/20,0,Math.PI*2); ctx.fill(); ctx.restore();
+        });
+        if(t>140){clearInterval(id); ctx.clearRect(0,0,W,H)}
+      },16);
+    }
+
+    document.getElementById('openSurprise').addEventListener('click', ()=>{
+      runConfetti();
+      const note = document.getElementById('secretNote');
+      note.style.display='block'; note.style.animation='pop 700ms ease';
+      setTimeout(()=>{note.style.opacity='1'},50);
+    });
+
+    // Toggle hidden note
+    document.getElementById('toggleNote').addEventListener('click', ()=>{
+      const el = document.getElementById('secretNote');
+      el.style.display = (el.style.display==='block')? 'none' : 'block';
+    });
+
+    // Photo upload preview
+    const photoUpload = document.getElementById('photoUpload');
+    const preview = document.getElementById('photoPreview');
+    photoUpload.addEventListener('change', (e)=>{
+      preview.innerHTML='';
+      const files = Array.from(e.target.files).slice(0,6);
+      files.forEach(f=>{
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(f); preview.appendChild(img);
+      });
+    });
+
+    // Quick wish copy
+    document.getElementById('copyWish').addEventListener('click', ()=>{
+      const v = document.getElementById('quickWish').value;
+      if(!v || v.startsWith('Choose'))return alert('Please choose a wish first');
+      navigator.clipboard.writeText(v).then(()=>alert('Copied!'))
+    });
+
+    // Tiny melody using WebAudio API
+    let audioCtx, oscillator;
+    document.getElementById('musicToggle').addEventListener('change', (e)=>{
+      if(e.target.checked){
+        audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+        const notes = [523.25,659.25,783.99,880.00]; // C5, E5, G5, A5
+        let i=0;
+        oscillator = audioCtx.createOscillator();
+        const gain = audioCtx.createGain(); gain.gain.value = 0.02;
+        oscillator.type='sine'; oscillator.connect(gain); gain.connect(audioCtx.destination);
+        oscillator.start();
+        const iv = setInterval(()=>{oscillator.frequency.setValueAtTime(notes[i%notes.length], audioCtx.currentTime); i++;},300);
+        oscillator._iv = iv;
+      } else {
+        if(oscillator){clearInterval(oscillator._iv); oscillator.stop(); oscillator.disconnect();}
+        if(audioCtx){audioCtx.close()}
+      }
+    });
+
+    // small animation keyframes via JS-insert
+    const style = document.createElement('style'); style.innerHTML='@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}'; document.head.appendChild(style);
+
+    // Accessibility: allow Enter to open surprise when focus on button
+    document.getElementById('openSurprise').addEventListener('keydown', (e)=>{if(e.key==='Enter') runConfetti();});
+  </script>
+</body>
+</html>
